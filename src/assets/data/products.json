@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Mechanical Keyboard", "price": 89 },
+  { "id": 2, "name": "Ergonomic Mouse", "price": 45 },
+  { "id": 3, "name": "27-inch Monitor", "price": 349 },
+  { "id": 4, "name": "USB-C Hub", "price": 29 },
+  { "id": 5, "name": "XL Mouse Pad", "price": 19 }
+]

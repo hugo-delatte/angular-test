@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm info:*)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(''''ngrx latest:'''', d.get\\(''''latest''''\\)\\)\" npm info typescript dist-tags --json)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(''''ts latest:'''', d.get\\(''''latest''''\\)\\)\")",
+      "Bash(/dev/null npm:*)",
+      "Bash(npm install:*)",
+      "Bash(npx ng:*)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); exports=d.get\\(''''exports'''',{}\\); http=exports.get\\(''''./http''''\\); print\\(json.dumps\\(http, indent=2\\)\\)\")",
+      "Bash(python3 -c \":*)",
+      "Bash(find /Users/hugo.delatte/IdeaProjects/angular-test/node_modules/@angular/cli -name tsconfig*.json)",
+      "Bash(xargs cat:*)",
+      "Bash(head -3 find /Users/hugo.delatte/IdeaProjects/angular-test/node_modules/@schematics/angular -name tsconfig*)",
+      "Bash(git rm:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}
