@@ -1,5 +1,6 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
+import { CartStore } from '../cart-view/store/cart.store';
 import { ProductsStore } from './store/products.store';
 
 @Component({
@@ -12,6 +13,7 @@ import { ProductsStore } from './store/products.store';
 export class ProductViewComponent implements OnInit {
 
   readonly store = inject(ProductsStore);
+  readonly cart = inject(CartStore);
 
   ngOnInit(): void {
     this.store.loadProducts();

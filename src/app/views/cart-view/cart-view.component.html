@@ -1,0 +1,36 @@
+<section>
+  <h1>Your cart</h1>
+
+  @if (cart.isEmpty()) {
+    <div class="empty">
+      <p>Your cart is empty.</p>
+      <a routerLink="/products">Browse the catalog</a>
+    </div>
+  } @else {
+    <ul class="lines">
+      @for (line of cart.lines(); track line.product.id) {
+        <li class="line">
+          <div class="info">
+            <span class="name">{{ line.product.name }}</span>
+            <span class="unit">{{ line.product.price | currency: 'USD' }} each</span>
+          </div>
+
+          <div class="quantity">
+            <button type="button" aria-label="Decrease quantity" (click)="cart.changeQuantity(line.product.id, -1)">−</button>
+            <span>{{ line.quantity }}</span>
+            <button type="button" aria-label="Increase quantity" (click)="cart.changeQuantity(line.product.id, 1)">+</button>
+          </div>
+
+          <span class="line-total">{{ line.product.price * line.quantity | currency: 'USD' }}</span>
+
+          <button type="button" class="remove" (click)="cart.remove(line.product.id)">Remove</button>
+        </li>
+      }
+    </ul>
+
+    <div class="summary">
+      <p>{{ cart.totalItems() }} item{{ cart.totalItems() > 1 ? 's' : '' }}</p>
+      <p class="total">Total: {{ cart.totalPrice() | currency: 'USD' }}</p>
+    </div>
+  }
+</section>
