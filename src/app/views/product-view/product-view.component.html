@@ -1,18 +1,24 @@
-<div class="product-list">
+<section class="catalog">
   <h1>Product Catalog</h1>
+  <p class="subtitle">Everything you need for your desk.</p>
 
   @if (store.isLoading()) {
-    <p>Loading...</p>
+    <p class="state">Loading...</p>
   }
 
-  <ul>
+  <div class="grid">
     @for (product of store.products(); track product.id) {
-      <li>
-        {{ product.name }} — {{ product.price }} $
-        @if (product.category) {
-          <span>({{ product.category }})</span>
-        }
-      </li>
+      <article class="card">
+        <div class="thumb">
+          @if (product.category) {
+            <span class="badge">{{ product.category }}</span>
+          }
+        </div>
+        <div class="body">
+          <h2 class="name">{{ product.name }}</h2>
+          <p class="price">{{ product.price | currency: 'USD' }}</p>
+        </div>
+      </article>
     }
-  </ul>
-</div>
+  </div>
+</section>

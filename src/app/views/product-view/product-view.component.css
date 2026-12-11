@@ -1,0 +1,52 @@
+h1 { margin: 0; font-size: 2rem; }
+
+.subtitle { margin: 0.25rem 0 2rem; color: #6b7280; }
+
+.state { color: #6b7280; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.thumb {
+  height: 140px;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, #818cf8, #c084fc);
+}
+
+.card:nth-child(4n+2) .thumb { background: linear-gradient(135deg, #34d399, #38bdf8); }
+.card:nth-child(4n+3) .thumb { background: linear-gradient(135deg, #fb923c, #f472b6); }
+.card:nth-child(4n+4) .thumb { background: linear-gradient(135deg, #facc15, #f97316); }
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.body { padding: 1rem 1.1rem 1.25rem; }
+
+.name { margin: 0 0 0.5rem; font-size: 1.05rem; font-weight: 600; }
+
+.price { margin: 0; font-size: 1.25rem; font-weight: 700; color: #4f46e5; }

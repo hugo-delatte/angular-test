@@ -1,9 +1,11 @@
+import { CurrencyPipe } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { ProductsStore } from './store/products.store';
 
 @Component({
   selector: 'app-product-view',
   standalone: true,
+  imports: [CurrencyPipe],
   templateUrl: './product-view.component.html',
   styleUrl: './product-view.component.css'
 })
