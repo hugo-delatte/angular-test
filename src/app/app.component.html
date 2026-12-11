@@ -1,4 +1,10 @@
-<nav>
-  <a routerLink="/products">Products</a>
-</nav>
-<router-outlet></router-outlet>
+<header class="header">
+  <a class="brand" routerLink="/products">Tech<span>Shop</span></a>
+  <nav>
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+  </nav>
+</header>
+
+<main class="content">
+  <router-outlet></router-outlet>
+</main>
