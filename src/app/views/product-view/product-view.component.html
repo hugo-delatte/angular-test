@@ -1,20 +1,18 @@
-<!-- LEVEL 4 — Product list template -->
-
 <div class="product-list">
   <h1>Product Catalog</h1>
 
-  <!--
-    TODO (LEVEL 4 — step 5):
-    Display the products using *ngFor and the async pipe.
+  @if (store.isLoading()) {
+    <p>Loading...</p>
+  }
 
-    Example:
-    <ul>
-      <li *ngFor="let product of (products$ | async)">
+  <ul>
+    @for (product of store.products(); track product.id) {
+      <li>
         {{ product.name }} — {{ product.price }} $
-        <span *ngIf="product.category">({{ product.category }})</span>
+        @if (product.category) {
+          <span>({{ product.category }})</span>
+        }
       </li>
-    </ul>
-  -->
-
-  <p>Product list will be displayed here.</p>
+    }
+  </ul>
 </div>

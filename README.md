@@ -10,8 +10,9 @@ You are the senior developer taking over the project.
 The interviewer plays the role of the junior developer: explain your choices,
 discuss with them, and code the fixes together.
 
-**Duration**: 45 minutes
-**Format**: 4 levels of increasing difficulty. Go as far as you can.
+**Duration**: 1 hour
+**Format**: 3 levels without AI (the product catalog), then a short discussion about AI usage,
+then a feature to build with AI (the cart), starting from `TICKET.md`.
 
 ---
 
@@ -23,8 +24,7 @@ npm start
 ```
 
 The application is available at `http://localhost:4200`.
-- `/products` — product catalog (Levels 1, 2, 4)
-- `/cart` — shopping cart (Level 3)
+- `/products` — product catalog (Levels 1, 2, 3)
 
 ---
 
@@ -40,13 +40,9 @@ src/
 │       │   ├── services/
 │       │   │   └── products.service.ts   ← Level 2
 │       │   ├── store/
-│       │   │   ├── products.actions.ts   ← Level 4
-│       │   │   ├── products.reducer.ts   ← Level 4
-│       │   │   └── products.effects.ts   ← Level 4
-│       │   ├── product-view.component.ts ← Level 4
+│       │   │   └── products.store.ts     ← Level 3
+│       │   ├── product-view.component.ts
 │       │   └── product-view.component.html
-│       └── cart-view/
-│           └── cart-view.component.ts    ← Level 3
 └── assets/
     └── data/
         ├── products.json
@@ -86,42 +82,24 @@ The service has several issues to fix and two methods to implement.
 
 ---
 
-## Level 3 — Angular Signals (~10-12 min)
+## Level 3 — NgRx SignalStore (~10-12 min)
 
-**File**: `src/app/views/cart-view/cart-view.component.ts`
+**File**: `src/app/views/product-view/store/products.store.ts`
 
-The cart component uses Angular Signals.
-The structure is in place but the implementations are missing.
+The product list page is already wired to a SignalStore, but the store is
+incomplete and contains bugs. The list stays empty until they are fixed.
 
 **Tasks:**
-1. Implement `totalItems` (number of items in the cart).
-2. Implement `totalPrice` (sum of all prices).
-3. Implement `addToCart(product)`.
-4. Implement `removeFromCart(id)`.
-5. Bonus: uncomment the `cartLogger` block and explain when it triggers.
+1. Add an `error` slice to the state and reset it when a load starts.
+2. Add a computed `productsCount` with `withComputed`.
+3. Implement the success handler: store the products and stop the loading.
+4. Replace the stub `catchError` with proper error handling (`tapResponse`).
+5. Explain what `patchState` does and why the state is read-only from the component.
 
 ---
 
-## Level 4 — NgRx (~10-12 min)
+## AI part (~20 min)
 
-**Files**: `store/products.actions.ts`, `store/products.reducer.ts`,
-`store/products.effects.ts`, `product-view.component.ts`
-
-The NgRx store is partially implemented. Several bugs and missing pieces need fixing.
-
-**Tasks:**
-
-*Actions (`products.actions.ts`)*:
-1. Add the missing action for the failure case.
-
-*Reducer (`products.reducer.ts`)*:
-2. Fix the initialization of `isLoading` in `initialState`.
-3. Implement the `loadProductsSuccess` handler.
-
-*Effects (`products.effects.ts`)*:
-4. Replace the incorrect flattening operator with the one suited for this use case.
-5. Replace the stub `catchError` with proper error handling.
-
-*Component (`product-view.component.ts` + `.html`)*:
-6. Inject the store, dispatch the action on init, and select the products.
-7. Display the list in the template.
+Short discussion about how you use AI, then implement the feature described in
+`TICKET.md` with the AI tool of your choice. Share your screen and keep your
+conversation history.
